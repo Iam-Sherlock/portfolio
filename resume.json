@@ -1,0 +1,103 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Karthick Vijayakumar",
+    "label": "Product Engineer · Full Stack & AI · Founder, Untitled Innovations",
+    "email": "karthickmv2912@gmail.com",
+    "url": "https://iam-sherlock.github.io/",
+    "summary": "Product-minded full-stack engineer with 3.5 years in software. Ships apps end to end: UI, backend, payments and store release. Founder of Untitled Innovations, with 4 apps live on Google Play. Building AI-native products with LLM orchestration, structured evals and agentic workflows (Claude Code, MCP). Open to product engineering, full-stack and Flutter roles.",
+    "location": { "city": "Chennai", "countryCode": "IN" },
+    "profiles": [
+      { "network": "LinkedIn", "username": "karthick-m-v", "url": "https://www.linkedin.com/in/karthick-m-v" },
+      { "network": "GitHub", "username": "Iam-Sherlock", "url": "https://github.com/Iam-Sherlock" },
+      { "network": "Hashnode", "username": "karthickmv", "url": "https://karthickmv.hashnode.dev/" }
+    ]
+  },
+  "work": [
+    {
+      "name": "Untitled Innovations",
+      "position": "Founder & Solo Product Engineer",
+      "url": "https://untitledinnovations.com",
+      "startDate": "2025-12",
+      "summary": "Indie product studio. Runs it end to end: idea, design, build, backend, billing, store review and support.",
+      "highlights": [
+        "Shipped 3 apps to Google Play (Zero Layer VPN, Kinetiq, Wish Genie) and the aregettingmarried.in SaaS.",
+        "Owns monetisation across Google Play Billing, RevenueCat, Razorpay and AdMob; passed Play review for the restricted VPN category.",
+        "Runs infrastructure on GCP, Supabase, Firebase and Cloudflare Workers."
+      ]
+    },
+    {
+      "name": "Aditya Birla Capital",
+      "position": "Deputy Manager – Product & Full Stack Engineer",
+      "startDate": "2026-02",
+      "highlights": [
+        "Owns product roadmap and delivery for the Elevate trading app, moving Mutual Funds and IPO flows from webviews to native screens.",
+        "Built 20+ POCs across compliance, dev tooling and AI; cut requirement sign-off from 2 days to 6 hours.",
+        "Pitched AI adoption to the CTO and CEO with a Gemini + Siri Shortcuts POC for voice portfolio Q&A.",
+        "Built the MVP of BP Portal, a high-traffic partner app; the vendor adopted his UI design for production.",
+        "Built a Redis caching POC for Elevate after slowness complaints; now going live.",
+        "Led Git adoption for a team with ~20 years of no version control: on-prem GitLab and CI/CD for 4 developers.",
+        "Automated compliance log ingestion of 15–30 GB/day vendor dumps; error-free for over a month."
+      ]
+    },
+    {
+      "name": "Mexora Tech Solutions",
+      "position": "Software Development Engineer – Flutter",
+      "startDate": "2025-07",
+      "endDate": "2026-02",
+      "highlights": [
+        "Sole developer of 3 production Flutter apps, owning architecture, backend and Play Store releases.",
+        "Integrated Kotlin modules, WooCommerce REST APIs and PhonePe payments across apps serving 10k+ users.",
+        "Worked directly with the founders; shipped 3 releases in 7 months."
+      ]
+    },
+    {
+      "name": "Thiran Technologies",
+      "position": "Software Engineer – Maximo / Java & Flutter",
+      "startDate": "2023-08",
+      "endDate": "2025-07",
+      "highlights": [
+        "Built Java Spring Boot middleware and REST APIs for IBM Maximo clients; data retrieval 35% faster.",
+        "Automated client workflows with Maximo scripting, cutting manual processing by 40%.",
+        "Migrated a legacy Flutter 1.12 field app to current Flutter for 2,000+ field users; built an in-app update system over Java APIs.",
+        "Interim Project Manager for 3+ months.",
+        "Ran an internal AI seminar on OpenAI's API with a live ChatWithPDF prototype."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Bharath University, Chennai",
+      "area": "Electronics and Communication Engineering",
+      "studyType": "B.Tech",
+      "startDate": "2018",
+      "endDate": "2022"
+    }
+  ],
+  "skills": [
+    { "name": "Mobile", "keywords": ["Flutter", "Dart", "Riverpod", "Bloc", "Clean Architecture", "Drift", "Hive", "Kotlin", "Platform channels"] },
+    { "name": "Backend", "keywords": ["Node.js", "Express", "Java Spring Boot", "REST APIs", "Supabase", "PostgreSQL", "Firebase", "Redis"] },
+    { "name": "Web", "keywords": ["React", "TypeScript", "Vite", "Tailwind", "shadcn/ui", "Next.js"] },
+    { "name": "Payments & stores", "keywords": ["Razorpay", "PhonePe", "Google Play Billing", "RevenueCat", "AdMob", "Play Console"] },
+    { "name": "Cloud & DevOps", "keywords": ["Cloudflare Workers", "D1", "GCP", "Hetzner", "AWS", "Docker", "Git", "GitLab", "Bitbucket", "CI/CD"] },
+    { "name": "AI & enterprise", "keywords": ["Claude Code", "MCP servers", "Gemini", "LM Studio", "Ollama", "Prompt engineering", "IBM Maximo"] }
+  ],
+  "projects": [
+    { "name": "Zero Layer VPN", "entity": "Untitled Innovations", "url": "https://play.google.com/store/apps/details?id=com.untitledinnovations.zerolayer_vpn", "description": "Flutter VPN on Google Play with WireGuard servers on GCP, Play Billing subscriptions and Play Integrity API.", "keywords": ["Flutter", "WireGuard", "GCP", "Firebase", "Play Billing"] },
+    { "name": "Kinetiq", "entity": "Untitled Innovations", "url": "https://play.google.com/store/apps/details?id=com.untitledinnovations.kinetiq", "description": "Flutter fitness & routine app; offline-first with Supabase sync and RevenueCat subscriptions.", "keywords": ["Flutter", "Riverpod", "Supabase", "Drift", "RevenueCat"] },
+    { "name": "are getting married.", "entity": "Untitled Innovations", "url": "https://aregettingmarried.in", "description": "Wedding-invitation SaaS at your own named subdomain, with Razorpay checkout and 20 templates.", "keywords": ["React", "TypeScript", "Supabase", "Razorpay"] },
+    { "name": "Wish Genie", "entity": "Untitled Innovations", "url": "https://play.google.com/store/apps/details?id=com.untitledinnovations.wish_genie", "description": "Flutter deals & wishlist app with a Cloudflare Workers + D1 backend and a Telegram deal bot.", "keywords": ["Flutter", "Bloc", "Cloudflare Workers", "D1"] },
+    { "name": "One Bullet Arena", "entity": "Untitled Innovations", "url": "https://untitledinnovations.com/one-bullet-arena/", "description": "Real-time local multiplayer game in React Native.", "keywords": ["React Native", "JavaScript"] },
+    { "name": "Untitled CV", "entity": "Untitled Innovations", "description": "In progress: free resume reviewer for students with an on-device ATS linter and AI job-match score.", "keywords": ["Flutter", "LLM", "Cloudflare Workers"] },
+    { "name": "Piece of Memory", "entity": "Untitled Innovations", "description": "In progress: mindful photo-gallery decluttering app.", "keywords": ["Flutter"] },
+    { "name": "Invoice Forge & Magic QR", "entity": "Untitled Innovations", "url": "https://untitledinnovations.com/tools/invoice/", "description": "Free browser tools for invoices (PDF export) and styled QR codes." },
+    { "name": "OneReach", "entity": "Mexora Tech Solutions", "url": "https://play.google.com/store/apps/details?id=com.mexora.onereach", "description": "Flutter e-commerce app on Google Play; PhonePe payments with 10,000+ orders; WooCommerce backend.", "keywords": ["Flutter", "Riverpod", "WooCommerce", "PhonePe"] },
+    { "name": "ReCliq", "entity": "Mexora Tech Solutions", "description": "Device buy/sell app with a Supabase backend and Google Maps pickup-region detection.", "keywords": ["Flutter", "Supabase", "Google Maps"] },
+    { "name": "BP Portal", "entity": "Aditya Birla Capital", "description": "MVP of a high-traffic partner app; the vendor adopted his UI for production.", "keywords": ["Flutter", "Figma"] },
+    { "name": "Namma Wallet", "url": "https://github.com/Namma-Flutter/namma_wallet", "description": "Open-source contribution to a Flutter wallet for Indian travel tickets.", "keywords": ["Flutter", "Open source"] },
+    { "name": "Prompt City", "url": "https://iam-sherlock.github.io/prompt-city/", "description": "UI prompt library with live previews.", "keywords": ["React", "TypeScript"] },
+    { "name": "I Love Typing", "url": "https://iam-sherlock.github.io/ilovetyping/", "description": "Minimal typing trainer.", "keywords": ["React", "TypeScript"] },
+    { "name": "Real-time Watchlist", "url": "https://github.com/Iam-Sherlock/real_time_watchlist", "description": "Live stock watchlist streaming from Supabase.", "keywords": ["Flutter", "Supabase"] }
+  ],
+  "meta": { "canonical": "https://iam-sherlock.github.io/resume.json", "lastModified": "2026-12-04" }
+}

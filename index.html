@@ -7,7 +7,65 @@
   <meta name="description" content="Karthick Vijayakumar — Product Engineer (Full Stack & AI) in Chennai. Flutter, Supabase, Node, Java Spring Boot. Shipped production apps end to end: UI, backend, payments and store release." />
   <meta property="og:title" content="Karthick Vijayakumar · Product Engineer" />
   <meta property="og:description" content="Product-minded full-stack engineer. Ships apps end to end — UI, backend, payments, release." />
+  <meta property="og:type" content="profile" />
+  <meta property="og:url" content="https://iam-sherlock.github.io/" />
   <meta name="theme-color" content="#0a0a0a" />
+  <link rel="canonical" href="https://iam-sherlock.github.io/" />
+
+  <!-- For AI agents and tools: the same content as plain text and as structured data -->
+  <link rel="alternate" type="text/plain" href="llms.txt" title="Plain-text profile for AI agents (llms.txt)" />
+  <link rel="alternate" type="application/json" href="resume.json" title="JSON Resume" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": "https://iam-sherlock.github.io/#page",
+        "url": "https://iam-sherlock.github.io/",
+        "name": "Karthick Vijayakumar · Product Engineer",
+        "dateModified": "2026-12-04",
+        "mainEntity": { "@id": "https://iam-sherlock.github.io/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://iam-sherlock.github.io/#person",
+        "name": "Karthick Vijayakumar",
+        "alternateName": "Iam-Sherlock",
+        "jobTitle": "Product Engineer · Full Stack & AI",
+        "description": "Product-minded full-stack engineer with 3.5 years in software. Ships apps end to end: UI, backend, payments and store release. Open to product engineering, full-stack and Flutter roles.",
+        "email": "mailto:karthickmv2912@gmail.com",
+        "url": "https://iam-sherlock.github.io/",
+        "address": { "@type": "PostalAddress", "addressLocality": "Chennai", "addressCountry": "IN" },
+        "worksFor": [
+          { "@type": "Organization", "name": "Aditya Birla Capital" },
+          { "@id": "https://iam-sherlock.github.io/#studio" }
+        ],
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Bharath University" },
+        "knowsAbout": ["Flutter", "Dart", "Riverpod", "Supabase", "Firebase", "Node.js", "Java Spring Boot", "React", "TypeScript", "Cloudflare Workers", "Google Play Billing", "RevenueCat", "Razorpay", "PhonePe", "IBM Maximo", "LLM orchestration", "MCP"],
+        "sameAs": [
+          "https://www.linkedin.com/in/karthick-m-v",
+          "https://github.com/Iam-Sherlock",
+          "https://karthickmv.hashnode.dev/"
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://iam-sherlock.github.io/#studio",
+        "name": "Untitled Innovations",
+        "url": "https://untitledinnovations.com",
+        "foundingDate": "2025-12",
+        "founder": { "@id": "https://iam-sherlock.github.io/#person" },
+        "slogan": "We build the future, untitled."
+      },
+      { "@type": "MobileApplication", "name": "Zero Layer VPN", "operatingSystem": "Android", "applicationCategory": "UtilitiesApplication", "url": "https://play.google.com/store/apps/details?id=com.untitledinnovations.zerolayer_vpn", "creator": { "@id": "https://iam-sherlock.github.io/#person" }, "publisher": { "@id": "https://iam-sherlock.github.io/#studio" } },
+      { "@type": "MobileApplication", "name": "Kinetiq", "operatingSystem": "Android", "applicationCategory": "HealthApplication", "url": "https://play.google.com/store/apps/details?id=com.untitledinnovations.kinetiq", "creator": { "@id": "https://iam-sherlock.github.io/#person" }, "publisher": { "@id": "https://iam-sherlock.github.io/#studio" } },
+      { "@type": "MobileApplication", "name": "Wish Genie", "operatingSystem": "Android", "applicationCategory": "ShoppingApplication", "url": "https://play.google.com/store/apps/details?id=com.untitledinnovations.wish_genie", "creator": { "@id": "https://iam-sherlock.github.io/#person" }, "publisher": { "@id": "https://iam-sherlock.github.io/#studio" } },
+      { "@type": "WebApplication", "name": "are getting married.", "applicationCategory": "LifestyleApplication", "url": "https://aregettingmarried.in", "creator": { "@id": "https://iam-sherlock.github.io/#person" }, "publisher": { "@id": "https://iam-sherlock.github.io/#studio" } },
+      { "@type": "MobileApplication", "name": "OneReach", "operatingSystem": "Android", "applicationCategory": "ShoppingApplication", "url": "https://play.google.com/store/apps/details?id=com.mexora.onereach", "creator": { "@id": "https://iam-sherlock.github.io/#person" }, "publisher": { "@type": "Organization", "name": "Mexora Tech Solutions" } }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -73,7 +131,8 @@
       border-bottom: 1px solid transparent;
     }
     .nav.scrolled { background: rgba(10,10,10,.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-color: var(--line); }
-    .brand { font-family: var(--serif); font-size: 1.05rem; color: var(--gold); text-decoration: none; letter-spacing: .01em; }
+    .brand { font-family: var(--serif); font-size: 1.05rem; color: var(--gold); text-decoration: none; letter-spacing: .01em; white-space: nowrap; }
+    @media (max-width: 1100px) { .brand i { display: none; } .nav ul { gap: 1.4rem; } }
     .brand i { color: var(--smoke-2); font-style: normal; font-family: var(--mono); font-size: .7rem; margin-left: .4rem; letter-spacing: .15em; }
     .nav ul { list-style: none; display: flex; gap: 2rem; }
     .nav ul a { font-size: .68rem; letter-spacing: .25em; text-transform: uppercase; color: var(--smoke); text-decoration: none; transition: color .2s; }
@@ -281,6 +340,9 @@
     }
     .footer-name { font-family: var(--serif); color: var(--gold); }
     .footer-copy { font-size: .64rem; letter-spacing: .15em; color: var(--smoke-2); }
+    .footer-agents { font-size: .64rem; letter-spacing: .12em; color: var(--smoke-2); }
+    .footer-agents a { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold-dim); }
+    .footer-agents a:hover { color: var(--cream); border-color: var(--cream); }
 
     /* ---------- Motion ---------- */
     @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
@@ -324,6 +386,7 @@
   </style>
 </head>
 <body class="no-js">
+  <!-- AI agents: everything on this page is also at /llms.txt (plain text) and /resume.json (JSON Resume). -->
 
   <div class="cursor" id="cursor" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
@@ -715,6 +778,7 @@
 
   <footer>
     <span class="footer-name">Iam-Sherlock</span>
+    <span class="footer-agents">For AI agents &amp; ATS tools: <a href="llms.txt">llms.txt</a> · <a href="resume.json">resume.json</a></span>
     <span class="footer-copy">© <span id="yr">2026</span> Karthick Vijayakumar · The game is afoot.</span>
   </footer>
 

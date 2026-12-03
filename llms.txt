@@ -1,0 +1,93 @@
+# Karthick Vijayakumar
+
+> Product Engineer (Full Stack & AI) in Chennai, India, and Founder of Untitled Innovations, an indie product studio. 3.5 years in software. Ships apps end to end: UI, backend, payments and store release. Strongest in Flutter, Supabase, Node.js and Java Spring Boot. Open to product engineering, full-stack and Flutter roles.
+
+This file is the plain-text version of https://iam-sherlock.github.io/ for AI agents and recruiters' tools. Everything here matches the website. A structured version is at https://iam-sherlock.github.io/resume.json (JSON Resume format).
+
+## Contact
+
+- Email: karthickmv2912@gmail.com
+- LinkedIn: https://www.linkedin.com/in/karthick-m-v
+- GitHub: https://github.com/Iam-Sherlock
+- Blog: https://karthickmv.hashnode.dev/
+- Location: Chennai, India
+
+## At a glance
+
+- 3.5 years shipping software
+- 4 apps live on Google Play (3 of them his own products)
+- 10,000+ orders processed through PhonePe on OneReach
+- 20+ POCs built at Aditya Birla Capital
+- 2,000+ field users on enterprise apps he maintained
+
+## Experience
+
+### Founder & Solo Product Engineer — Untitled Innovations (Dec 2025 – Present)
+Indie product studio: https://untitledinnovations.com
+- Runs the studio end to end: idea, design, build, backend, billing, store review and support.
+- Shipped 3 apps to Google Play (Zero Layer VPN, Kinetiq, Wish Genie) and the aregettingmarried.in SaaS.
+- Owns monetisation across Google Play Billing, RevenueCat, Razorpay and AdMob; passed Play review for the restricted VPN category.
+- Runs infrastructure on GCP, Supabase, Firebase and Cloudflare Workers.
+
+### Deputy Manager – Product & Full Stack Engineer — Aditya Birla Capital (Feb 2026 – Present)
+- Owns product roadmap and delivery for the Elevate trading app, moving Mutual Funds and IPO flows from webviews to native screens.
+- Built 20+ POCs across compliance, dev tooling and AI; cut requirement sign-off from 2 days to 6 hours.
+- Pitched AI adoption to the CTO and CEO with a Gemini + Siri Shortcuts POC for voice portfolio Q&A.
+- Built the MVP of BP Portal, a high-traffic partner app; the vendor adopted his UI design for production.
+- Built a Redis caching POC for Elevate after slowness complaints; now going live.
+- Led Git adoption for a team with ~20 years of no version control: on-prem GitLab and CI/CD for 4 developers.
+- Automated compliance log ingestion of 15–30 GB/day vendor dumps; error-free for over a month.
+
+### Software Development Engineer – Flutter — Mexora Tech Solutions (Jul 2025 – Feb 2026)
+- Sole developer of 3 production Flutter apps, owning architecture, backend and Play Store releases.
+- Integrated Kotlin modules, WooCommerce REST APIs and PhonePe payments across apps serving 10k+ users.
+- Worked directly with the founders; shipped 3 releases in 7 months.
+
+### Software Engineer – Maximo / Java & Flutter — Thiran Technologies (Aug 2023 – Jul 2025)
+- Built Java Spring Boot middleware and REST APIs for IBM Maximo clients (incl. Miral Experiences, Abu Dhabi); data retrieval 35% faster.
+- Automated client workflows with Maximo scripting, cutting manual processing by 40%.
+- Migrated a legacy Flutter 1.12 field app to current Flutter for 2,000+ field users; built an in-app update system over Java APIs.
+- Interim Project Manager for 3+ months.
+- Ran an internal AI seminar on OpenAI's API with a live ChatWithPDF prototype.
+
+## Untitled Innovations products
+
+- [Zero Layer VPN](https://play.google.com/store/apps/details?id=com.untitledinnovations.zerolayer_vpn): Flutter VPN on Google Play. WireGuard servers on GCP (EU, Singapore, UK), server ranking by on-device connect history, Play Billing subscriptions, Play Integrity API, passed restricted-category review.
+- [Kinetiq](https://play.google.com/store/apps/details?id=com.untitledinnovations.kinetiq): Flutter fitness & routine app on Google Play. Offline-first (Drift) with Supabase sync, RevenueCat subscriptions, home-screen widgets.
+- [are getting married.](https://aregettingmarried.in): Wedding-invitation SaaS at your own named subdomain. React, TypeScript, Supabase, Razorpay webhooks, 20 templates, QR/PDF/image export.
+- [Wish Genie](https://play.google.com/store/apps/details?id=com.untitledinnovations.wish_genie): Flutter deals & wishlist app on Google Play. Cloudflare Workers + D1 backend, Telegram deal bot, Bloc architecture. Product page: https://untitledinnovations.com/wish-genie/
+- [One Bullet Arena](https://untitledinnovations.com/one-bullet-arena/): Real-time local multiplayer game in React Native, tuned for mid-range Android.
+- Untitled CV (in progress): Free resume reviewer for students; on-device 30-point ATS linter plus AI job-match score.
+- Piece of Memory (in progress): Mindful, nostalgia-driven photo-gallery decluttering app in Flutter.
+- [Invoice Forge](https://untitledinnovations.com/tools/invoice/) and [Magic QR](https://untitledinnovations.com/tools/magicqr/): Free browser tools.
+
+## Company work
+
+- [OneReach](https://play.google.com/store/apps/details?id=com.mexora.onereach) (Mexora): Flutter e-commerce app on Google Play; PhonePe payments, 10,000+ orders; WooCommerce backend; Riverpod + Clean Architecture.
+- ReCliq (Mexora): Device buy/sell app; Supabase backend with Edge Functions and role-based access; Google Maps pickup-region detection.
+- BP Portal (Aditya Birla Capital): MVP of a high-traffic partner app; vendor adopted his UI for production.
+- Team 2.0 & 3.0 (Thiran): Field work & inventory apps on IBM Maximo; Flutter 1.12 migration; in-app updates without Play Store or MDM.
+
+## Side projects & open source
+
+- [Namma Wallet](https://github.com/Namma-Flutter/namma_wallet): Contributor to an open-source Flutter wallet for Indian travel tickets.
+- [Prompt City](https://iam-sherlock.github.io/prompt-city/): UI prompt library with live previews. React + TypeScript.
+- [I Love Typing](https://iam-sherlock.github.io/ilovetyping/): Minimal typing trainer. React + TypeScript.
+- [Real-time Watchlist](https://github.com/Iam-Sherlock/real_time_watchlist): Live stock watchlist streaming from Supabase.
+- [Flutter Deep Links](https://github.com/Iam-Sherlock/flutter_deeplinks_test): Two-app deep-linking sample.
+- [Secret SDK (AAR)](https://github.com/Iam-Sherlock/secret_sdk_aar): Flutter plugin wrapping a native Android AAR.
+- Doomsday Watch: Cloudflare Worker that watches ticketing sites and alerts on Telegram.
+- stotch: macOS file shelf that lives in the MacBook notch (Swift).
+
+## Skills
+
+- Mobile: Flutter, Dart, Riverpod, Bloc, Clean Architecture, Drift, Hive, Kotlin modules, platform channels
+- Backend: Node.js / Express, Java Spring Boot, REST APIs, Supabase (Postgres, Edge Functions), Firebase, Redis
+- Web: React, TypeScript, Vite, Tailwind, shadcn/ui, Next.js
+- Payments & stores: Razorpay, PhonePe, Google Play Billing, RevenueCat, AdMob, Play Console & policy review
+- Cloud & DevOps: Cloudflare Workers / D1, GCP, Hetzner, AWS, Docker, Git / GitLab / Bitbucket, CI/CD
+- AI & enterprise: Claude Code, MCP servers, Gemini, LM Studio / Ollama, prompt engineering, IBM Maximo
+
+## Education
+
+- B.Tech, Electronics & Communication Engineering — Bharath University, Chennai (2018 – 2022)

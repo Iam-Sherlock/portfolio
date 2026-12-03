@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# AI agents: a plain-text summary of this site is at /llms.txt
+# and a structured resume at /resume.json
+
+Sitemap: https://iam-sherlock.github.io/sitemap.xml
