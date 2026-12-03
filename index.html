@@ -2,545 +2,768 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Karthick | Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karthick Vijayakumar · Product Engineer</title>
+  <meta name="description" content="Karthick Vijayakumar — Product Engineer (Full Stack & AI) in Chennai. Flutter, Supabase, Node, Java Spring Boot. Shipped production apps end to end: UI, backend, payments and store release." />
+  <meta property="og:title" content="Karthick Vijayakumar · Product Engineer" />
+  <meta property="og:description" content="Product-minded full-stack engineer. Ships apps end to end — UI, backend, payments, release." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
       --bg: #0a0a0a;
-      --paper: #111010;
+      --panel: #0f0e0d;
+      --line: #1f1d1b;
+      --line-2: #2a2724;
       --gold: #c9a84c;
       --gold-dim: #8a6f2e;
       --cream: #e8dcc8;
-      --smoke: #6b6560;
+      --smoke: #8a837c;
+      --smoke-2: #6b6560;
       --red: #8b2020;
+      --pad: clamp(1rem, 6vw, 8vw);
+      --serif: 'Playfair Display', Georgia, serif;
+      --mono: 'IBM Plex Mono', ui-monospace, monospace;
     }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 
     body {
       background: var(--bg);
       color: var(--cream);
-      font-family: 'IBM Plex Mono', monospace;
-      min-height: 100vh;
+      font-family: var(--mono);
+      font-size: 15px;
+      line-height: 1.7;
       overflow-x: hidden;
-      cursor: none;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Custom cursor */
-    .cursor {
-      width: 10px; height: 10px;
-      background: var(--gold);
-      border-radius: 50%;
-      position: fixed;
-      pointer-events: none;
-      z-index: 9999;
-      transition: transform 0.15s ease;
-      mix-blend-mode: difference;
-    }
-    .cursor-ring {
-      width: 36px; height: 36px;
-      border: 1px solid var(--gold);
-      border-radius: 50%;
-      position: fixed;
-      pointer-events: none;
-      z-index: 9998;
-      transition: all 0.08s ease;
-      opacity: 0.5;
-    }
+    a { color: inherit; }
+    ::selection { background: var(--gold); color: var(--bg); }
+    :focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
 
-    /* Grain overlay */
+    /* Grain */
     body::before {
       content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 9000;
-      opacity: 0.4;
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9000; opacity: 0.4;
     }
 
-    /* Hero */
+    /* Custom cursor (fine pointers only) */
+    .cursor, .cursor-ring { display: none; }
+    @media (hover: hover) and (pointer: fine) {
+      body.has-cursor { cursor: none; }
+      body.has-cursor a, body.has-cursor button { cursor: none; }
+      .cursor, .cursor-ring { display: block; position: fixed; pointer-events: none; border-radius: 50%; left: 0; top: 0; }
+      .cursor { width: 10px; height: 10px; background: var(--gold); z-index: 9999; mix-blend-mode: difference; transition: transform .15s ease; }
+      .cursor-ring { width: 36px; height: 36px; border: 1px solid var(--gold); z-index: 9998; opacity: .5; }
+    }
+
+    /* ---------- Nav ---------- */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 1rem var(--pad);
+      transition: background .3s ease, border-color .3s ease;
+      border-bottom: 1px solid transparent;
+    }
+    .nav.scrolled { background: rgba(10,10,10,.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-color: var(--line); }
+    .brand { font-family: var(--serif); font-size: 1.05rem; color: var(--gold); text-decoration: none; letter-spacing: .01em; }
+    .brand i { color: var(--smoke-2); font-style: normal; font-family: var(--mono); font-size: .7rem; margin-left: .4rem; letter-spacing: .15em; }
+    .nav ul { list-style: none; display: flex; gap: 2rem; }
+    .nav ul a { font-size: .68rem; letter-spacing: .25em; text-transform: uppercase; color: var(--smoke); text-decoration: none; transition: color .2s; }
+    .nav ul a:hover { color: var(--gold); }
+    .nav-cta {
+      font-size: .66rem; letter-spacing: .22em; text-transform: uppercase; text-decoration: none;
+      color: var(--bg); background: var(--gold); padding: .55rem 1rem; transition: background .2s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--cream); }
+
+    /* ---------- Hero ---------- */
     .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 0 8vw;
-      position: relative;
-      border-bottom: 1px solid #222;
+      min-height: 100vh; min-height: 100svh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 7rem var(--pad) 5rem;
+      position: relative; border-bottom: 1px solid var(--line);
     }
-
     .hero::after {
-      content: '';
-      position: absolute;
-      right: 0; top: 0;
-      width: 40vw; height: 100%;
-      background: radial-gradient(ellipse at 80% 40%, rgba(201,168,76,0.06) 0%, transparent 70%);
+      content: ''; position: absolute; right: 0; top: 0; width: 55vw; height: 100%;
+      background: radial-gradient(ellipse at 75% 40%, rgba(201,168,76,.07) 0%, transparent 65%);
       pointer-events: none;
     }
-
-    .tag {
-      font-size: 0.7rem;
-      letter-spacing: 0.3em;
-      color: var(--gold);
-      text-transform: uppercase;
-      margin-bottom: 2rem;
-      opacity: 0;
-      animation: fadeUp 0.8s ease 0.2s forwards;
-    }
-
+    .tag { font-size: .7rem; letter-spacing: .3em; color: var(--gold); text-transform: uppercase; margin-bottom: 2rem; }
     .hero-name {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(3.5rem, 10vw, 9rem);
-      font-weight: 900;
-      line-height: 0.9;
-      letter-spacing: -0.02em;
-      color: var(--cream);
-      opacity: 0;
-      animation: fadeUp 0.8s ease 0.4s forwards;
+      font-family: var(--serif); font-weight: 900;
+      font-size: clamp(3rem, 10vw, 8.5rem); line-height: .92; letter-spacing: -.02em;
     }
-
-    .hero-name span {
-      color: var(--gold);
-      display: block;
+    .hero-name span { color: var(--gold); display: block; }
+    .hero-sub { margin-top: 2.25rem; max-width: 560px; color: var(--smoke); font-size: clamp(.85rem, 1.4vw, 1rem); line-height: 1.9; }
+    .hero-sub strong { color: var(--cream); font-weight: 500; }
+    .hero-actions { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: 1rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: .7rem;
+      font-family: var(--mono); font-size: .7rem; letter-spacing: .22em; text-transform: uppercase;
+      padding: .95rem 1.5rem; text-decoration: none; border: 1px solid var(--gold-dim);
+      color: var(--gold); transition: background .25s, color .25s, gap .25s;
     }
+    .btn:hover { background: var(--gold); color: var(--bg); gap: 1.1rem; }
+    .btn.solid { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+    .btn.solid:hover { background: var(--cream); border-color: var(--cream); }
 
-    .hero-sub {
-      margin-top: 2.5rem;
-      font-size: clamp(0.8rem, 1.5vw, 1rem);
-      color: var(--smoke);
-      max-width: 420px;
-      line-height: 1.8;
-      opacity: 0;
-      animation: fadeUp 0.8s ease 0.6s forwards;
+    .stats {
+      margin-top: 4.5rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--line); max-width: 980px;
     }
+    .stat { padding: 1.4rem 1.5rem 0 0; }
+    .stat + .stat { padding-left: 1.5rem; border-left: 1px solid var(--line); }
+    .stat b { display: block; font-family: var(--serif); font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 700; color: var(--cream); line-height: 1.1; }
+    .stat span { font-size: .68rem; letter-spacing: .12em; color: var(--smoke); text-transform: uppercase; line-height: 1.5; display: block; margin-top: .4rem; }
 
-    .hero-sub strong {
-      color: var(--gold);
-      font-weight: 500;
-    }
-
-    .scroll-hint {
-      position: absolute;
-      bottom: 2.5rem;
-      left: 8vw;
-      font-size: 0.65rem;
-      letter-spacing: 0.25em;
-      color: var(--smoke);
-      text-transform: uppercase;
-      opacity: 0;
-      animation: fadeUp 1s ease 1.2s forwards;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .scroll-hint::before {
-      content: '';
-      display: block;
-      width: 40px;
-      height: 1px;
-      background: var(--smoke);
-      animation: lineGrow 1s ease 1.4s both;
-    }
-
-    /* Under Construction Banner */
-    .construction {
-      padding: 5rem 8vw;
-      border-bottom: 1px solid #1a1a1a;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .construction::before {
-      content: 'CLASSIFIED';
-      position: absolute;
-      right: -2rem;
-      top: 50%;
-      transform: translateY(-50%) rotate(90deg);
-      font-family: 'Playfair Display', serif;
-      font-size: 5rem;
-      font-weight: 900;
-      color: var(--red);
-      opacity: 0.04;
-      letter-spacing: 0.1em;
-      pointer-events: none;
-    }
-
-    .case-file {
-      border: 1px solid #222;
-      border-left: 3px solid var(--gold);
-      padding: 2.5rem 3rem;
-      max-width: 680px;
-      position: relative;
-      background: rgba(201,168,76,0.02);
-    }
-
-    .case-file::before {
-      content: 'CASE FILE #001';
-      position: absolute;
-      top: -0.6rem;
-      left: 2rem;
-      background: var(--bg);
-      padding: 0 0.8rem;
-      font-size: 0.65rem;
-      letter-spacing: 0.3em;
-      color: var(--gold);
-    }
-
-    .case-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
-      font-weight: 700;
-      line-height: 1.2;
-      margin-bottom: 1.5rem;
-      color: var(--cream);
-    }
-
-    .case-body {
-      font-size: 0.85rem;
-      color: var(--smoke);
-      line-height: 2;
-    }
-
-    .case-body em {
-      color: var(--cream);
-      font-style: normal;
-    }
-
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-top: 1.8rem;
-      font-size: 0.65rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold);
-      border: 1px solid var(--gold-dim);
-      padding: 0.4rem 1rem;
-    }
-
-    .status-dot {
-      width: 6px; height: 6px;
-      background: var(--gold);
-      border-radius: 50%;
-      animation: pulse 2s ease infinite;
-    }
-
-    /* Projects */
-    .projects {
-      padding: 6rem 8vw;
-    }
-
+    /* ---------- Sections ---------- */
+    section { padding: 7rem var(--pad); border-bottom: 1px solid var(--line); position: relative; }
     .section-label {
-      font-size: 0.65rem;
-      letter-spacing: 0.35em;
-      color: var(--gold);
-      text-transform: uppercase;
-      margin-bottom: 3.5rem;
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
+      font-size: .66rem; letter-spacing: .35em; color: var(--gold); text-transform: uppercase;
+      display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.25rem;
     }
+    .section-label::after { content: ''; width: 64px; height: 1px; background: var(--gold-dim); }
+    .section-title { font-family: var(--serif); font-weight: 700; font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.1; max-width: 800px; margin-bottom: 3.5rem; }
+    .section-title em { font-style: italic; font-weight: 400; color: var(--gold); }
 
-    .section-label::after {
-      content: '';
-      flex: 1;
-      max-width: 80px;
-      height: 1px;
-      background: var(--gold-dim);
+    /* ---------- Case file (about) ---------- */
+    .about { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 4rem; align-items: start; }
+    .about::before {
+      content: 'CLASSIFIED'; position: absolute; right: -1rem; top: 50%;
+      transform: translateY(-50%) rotate(90deg); transform-origin: center;
+      font-family: var(--serif); font-size: 5rem; font-weight: 900; color: var(--red); opacity: .05;
+      letter-spacing: .1em; pointer-events: none;
     }
-
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5px;
-      background: #1a1a1a;
-      border: 1px solid #1a1a1a;
+    .case-file {
+      border: 1px solid var(--line-2); border-left: 3px solid var(--gold);
+      padding: 2.5rem 2.75rem; position: relative; background: rgba(201,168,76,.02);
     }
-
-    .project-card {
-      background: var(--bg);
-      padding: 2.5rem;
-      position: relative;
-      overflow: hidden;
-      transition: background 0.3s ease;
-      text-decoration: none;
-      color: inherit;
-      display: block;
+    .case-file::before {
+      content: attr(data-label); position: absolute; top: -.65rem; left: 2rem;
+      background: var(--bg); padding: 0 .8rem; font-size: .64rem; letter-spacing: .3em; color: var(--gold);
     }
-
-    .project-card::before {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0;
-      width: 100%; height: 2px;
-      background: var(--gold);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.4s ease;
+    .case-file p { color: var(--smoke); font-size: .9rem; line-height: 2; }
+    .case-file p + p { margin-top: 1.25rem; }
+    .case-file em { color: var(--cream); font-style: normal; }
+    .status-badge {
+      display: inline-flex; align-items: center; gap: .55rem; margin-top: 2rem;
+      font-size: .64rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold);
+      border: 1px solid var(--gold-dim); padding: .45rem 1rem;
     }
+    .status-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: pulse 2s ease infinite; }
 
-    .project-card:hover {
-      background: #111;
+    .dossier { list-style: none; border-top: 1px solid var(--line); }
+    .dossier li { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); font-size: .84rem; }
+    .dossier dt, .dossier .k { font-size: .64rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-dim); padding-top: .2rem; }
+    .dossier .v { color: var(--cream); }
+    .dossier .v small { display: block; color: var(--smoke); font-size: .78rem; }
+
+    /* ---------- Experience ---------- */
+    .timeline { border-top: 1px solid var(--line); }
+    .role { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 3rem; padding: 3rem 0; border-bottom: 1px solid var(--line); }
+    .role-meta .when { font-size: .66rem; letter-spacing: .25em; color: var(--gold); text-transform: uppercase; }
+    .role-meta h3 { font-family: var(--serif); font-size: 1.7rem; font-weight: 700; line-height: 1.2; margin: .75rem 0 .4rem; }
+    .role-meta p { color: var(--smoke); font-size: .82rem; line-height: 1.6; }
+    .role-meta .now { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1rem; font-size: .62rem; letter-spacing: .2em; color: var(--gold); text-transform: uppercase; }
+    .role ul { list-style: none; }
+    .role li { position: relative; padding-left: 1.6rem; color: var(--smoke); font-size: .86rem; line-height: 1.85; }
+    .role li + li { margin-top: .8rem; }
+    .role li::before { content: '→'; position: absolute; left: 0; color: var(--gold-dim); }
+    .role li b { color: var(--cream); font-weight: 500; }
+
+    /* ---------- Exhibits (projects) ---------- */
+    .grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px; background: var(--line); border: 1px solid var(--line);
     }
-
-    .project-card:hover::before {
-      transform: scaleX(1);
+    .card {
+      background: var(--bg); padding: 2.5rem; position: relative; overflow: hidden;
+      display: flex; flex-direction: column; transition: background .3s ease;
     }
-
-    .project-number {
-      font-size: 0.6rem;
-      letter-spacing: 0.3em;
-      color: var(--gold-dim);
-      margin-bottom: 1.5rem;
+    .card::before {
+      content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px;
+      background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .45s ease;
     }
-
-    .project-name {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: var(--cream);
-      margin-bottom: 1rem;
-      transition: color 0.3s;
+    .card:hover { background: var(--panel); }
+    .card:hover::before { transform: scaleX(1); }
+    .card.wide { grid-column: span 2; }
+    .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1.4rem; }
+    .num { font-size: .62rem; letter-spacing: .3em; color: var(--gold-dim); }
+    .kind { font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--smoke-2); border: 1px solid var(--line-2); padding: .25rem .6rem; white-space: nowrap; }
+    .kind.live { color: var(--gold); border-color: var(--gold-dim); display: inline-flex; align-items: center; gap: .45rem; }
+    .kind.live::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); animation: pulse 2s ease infinite; }
+    .card h3 { font-family: var(--serif); font-size: 1.75rem; font-weight: 700; line-height: 1.15; margin-bottom: .5rem; transition: color .3s; }
+    .card:hover h3 { color: var(--gold); }
+    .card .lede { color: var(--cream); font-size: .86rem; opacity: .85; margin-bottom: 1.1rem; }
+    .card ul { list-style: none; margin-bottom: 1.6rem; }
+    .card li { color: var(--smoke); font-size: .8rem; line-height: 1.8; padding-left: 1.2rem; position: relative; }
+    .card li::before { content: '·'; position: absolute; left: .2rem; color: var(--gold-dim); }
+    .card li b { color: var(--cream); font-weight: 500; }
+    .wide-body { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 0 3rem; }
+    .stack { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: auto; padding-top: .5rem; }
+    .stack span { font-size: .62rem; letter-spacing: .06em; color: var(--smoke); border: 1px solid var(--line-2); padding: .2rem .55rem; }
+    .links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.4rem; }
+    .link {
+      font-size: .64rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold);
+      text-decoration: none; display: inline-flex; align-items: center; gap: .55rem; transition: gap .3s;
     }
+    .link::after { content: '↗'; }
+    .link:hover { gap: .95rem; }
+    .muted-note { font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: var(--smoke-2); }
 
-    .project-card:hover .project-name {
-      color: var(--gold);
+    /* ---------- Studio ---------- */
+    .studio { background:
+      radial-gradient(ellipse at 15% 0%, rgba(201,168,76,.07) 0%, transparent 55%), var(--bg); }
+    .studio-head { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 4rem; align-items: end; margin-bottom: 4rem; }
+    .studio-role { font-size: .66rem; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.25rem; }
+    .studio-name { font-family: var(--serif); font-weight: 900; font-size: clamp(2.8rem, 7.5vw, 6rem); line-height: .92; letter-spacing: -.02em; }
+    .studio-name span { display: block; color: var(--gold); }
+    .studio-motto { font-family: var(--serif); font-style: italic; color: var(--cream); opacity: .8; font-size: 1.15rem; margin-top: 1.5rem; }
+    .studio-copy { color: var(--smoke); font-size: .88rem; line-height: 1.95; max-width: 540px; margin-top: 1.1rem; }
+    .studio-side { position: relative; }
+    .stamp {
+      position: absolute; top: -4.5rem; right: 0; transform: rotate(-8deg);
+      font-family: var(--serif); font-weight: 900; font-size: 1.5rem; letter-spacing: .25em; text-transform: uppercase;
+      color: var(--red); border: 3px double var(--red); padding: .35rem 1rem .35rem 1.25rem; opacity: .85;
+      filter: saturate(1.3) brightness(1.4);
     }
+    .studio-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--line); gap: 1px; background: var(--line); }
+    .studio-stats div { background: var(--bg); padding: 1.4rem 1.25rem; }
+    .studio-stats b { display: block; font-family: var(--serif); font-size: 2.4rem; line-height: 1; color: var(--gold); }
+    .studio-stats span { display: block; margin-top: .55rem; font-size: .64rem; letter-spacing: .1em; text-transform: uppercase; color: var(--smoke); line-height: 1.55; }
 
-    .project-desc {
-      font-size: 0.78rem;
-      color: var(--smoke);
-      line-height: 1.9;
-      margin-bottom: 2rem;
+    /* Lab list */
+    .lab-head { margin-top: 5.5rem; }
+    .lab { list-style: none; border-top: 1px solid var(--line); }
+    .lab li { border-bottom: 1px solid var(--line); }
+    .lab a, .lab .row {
+      display: grid; grid-template-columns: 3rem minmax(0, 1.1fr) minmax(0, 2fr) auto; gap: 1.5rem; align-items: baseline;
+      padding: 1.35rem 0; text-decoration: none; transition: padding .3s ease, background .3s;
     }
+    .lab a:hover { padding-left: 1rem; background: var(--panel); }
+    .lab .n { font-size: .62rem; letter-spacing: .2em; color: var(--gold-dim); }
+    .lab .t { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; }
+    .lab a:hover .t { color: var(--gold); }
+    .lab .d { color: var(--smoke); font-size: .8rem; line-height: 1.6; }
+    .lab .go { font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+    .lab .row .go { color: var(--smoke-2); }
 
-    .project-link {
-      font-size: 0.65rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--gold);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      transition: gap 0.3s;
+    /* ---------- Toolkit ---------- */
+    .tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .tool { background: var(--bg); padding: 2rem; }
+    .tool h4 { font-size: .66rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 1.1rem; }
+    .tool p { color: var(--cream); font-size: .84rem; line-height: 2; opacity: .88; }
+
+    /* ---------- Contact ---------- */
+    .contact { text-align: left; padding-top: 8rem; padding-bottom: 8rem; }
+    .contact h2 { font-family: var(--serif); font-weight: 900; font-size: clamp(2.6rem, 8vw, 6.5rem); line-height: .95; letter-spacing: -.02em; }
+    .contact h2 span { color: var(--gold); display: block; font-style: italic; font-weight: 400; }
+    .contact p { color: var(--smoke); max-width: 520px; margin-top: 2rem; font-size: .9rem; line-height: 1.9; }
+    .mail {
+      display: inline-block; margin-top: 2.5rem; font-family: var(--serif); font-size: clamp(1.25rem, 3.4vw, 2.2rem);
+      color: var(--cream); text-decoration: none; border-bottom: 1px solid var(--gold-dim); padding-bottom: .3rem;
+      transition: color .25s, border-color .25s; word-break: break-all;
     }
+    .mail:hover { color: var(--gold); border-color: var(--gold); }
+    .socials { display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 3rem; }
 
-    .project-card:hover .project-link {
-      gap: 1rem;
-    }
-
-    .project-link::after {
-      content: '→';
-    }
-
-    /* Footer */
     footer {
-      padding: 3rem 8vw;
-      border-top: 1px solid #1a1a1a;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
+      padding: 2.5rem var(--pad); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-name { font-family: var(--serif); color: var(--gold); }
+    .footer-copy { font-size: .64rem; letter-spacing: .15em; color: var(--smoke-2); }
+
+    /* ---------- Motion ---------- */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+    .in { opacity: 0; animation: fadeUp .8s ease forwards; }
+    .d1 { animation-delay: .15s; } .d2 { animation-delay: .3s; } .d3 { animation-delay: .45s; } .d4 { animation-delay: .6s; } .d5 { animation-delay: .8s; }
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .no-js .reveal { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .in, .reveal { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
+      .status-dot, .kind.live::before { animation: none; }
     }
 
-    .footer-name {
-      font-family: 'Playfair Display', serif;
-      font-size: 1rem;
-      color: var(--gold);
+    /* ---------- Responsive ---------- */
+    @media (max-width: 980px) {
+      .about, .role, .studio-head { grid-template-columns: 1fr; gap: 2rem; }
+      .stamp { position: static; display: inline-block; margin-bottom: 1.5rem; }
+      .about::before { display: none; }
+      .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .wide-body { grid-template-columns: 1fr; }
+      .lab a, .lab .row { grid-template-columns: 2.5rem minmax(0, 1fr) auto; }
+      .lab .d { grid-column: 2 / -1; grid-row: 2; }
     }
-
-    .footer-copy {
-      font-size: 0.65rem;
-      letter-spacing: 0.15em;
-      color: var(--smoke);
-    }
-
-    .footer-right {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .social-links {
-      display: flex;
-      gap: 0.8rem;
-      align-items: center;
-    }
-
-    .social-link svg {
-      width: 18px;
-      height: 18px;
-      display: block;
-      fill: var(--gold);
-      opacity: 0.95;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-
-    .social-link:hover svg {
-      transform: translateY(-2px);
-      opacity: 1;
-    }
-
-    /* Animations */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50%       { opacity: 0.3; }
-    }
-
-    @keyframes lineGrow {
-      from { width: 0; }
-      to   { width: 40px; }
-    }
-
-    /* Reveal on scroll */
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (max-width: 600px) {
-      .hero { padding: 0 6vw; }
-      .construction, .projects { padding: 4rem 6vw; }
-      footer { padding: 2rem 6vw; }
-      .case-file { padding: 2rem; }
+    @media (max-width: 760px) {
+      .nav ul { display: none; }
+      .grid { grid-template-columns: 1fr; }
+      .card.wide { grid-column: auto; }
+      .card { padding: 2rem 1.5rem; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat:nth-child(3) { padding-left: 0; border-left: 0; }
+      .stat:nth-child(n+3) { border-top: 1px solid var(--line); margin-top: 1.4rem; }
+      section { padding: 5rem var(--pad); }
+      .case-file { padding: 2rem 1.5rem; }
+      .tools { grid-template-columns: 1fr; }
+      .dossier li { grid-template-columns: 1fr; gap: .2rem; }
+      .brand i { display: none; }
     }
   </style>
 </head>
-<body>
+<body class="no-js">
 
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Nav -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#top">Karthick V.<i>/ IAM-SHERLOCK</i></a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#about">Dossier</a></li>
+        <li><a href="#experience">Record</a></li>
+        <li><a href="#studio">Studio</a></li>
+        <li><a href="#work">Exhibits</a></li>
+        <li><a href="#toolkit">Toolkit</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="#contact">Get in touch</a>
+  </header>
+
+  <main id="top">
 
   <!-- Hero -->
-  <section class="hero">
-    <p class="tag">// Full Stack Developer &nbsp;·&nbsp; Flutter Developer</p>
-    <h1 class="hero-name">
-      Iam
-      <span>Karthick.</span>
+  <section class="hero" aria-labelledby="hero-name">
+    <p class="tag in d1">// Product Engineer &nbsp;·&nbsp; Founder, Untitled Innovations &nbsp;·&nbsp; Chennai</p>
+    <h1 class="hero-name in d2" id="hero-name">
+      Karthick
+      <span>Vijayakumar.</span>
     </h1>
-    <p class="hero-sub">
-      I build things for the web.<br/>
-      <strong>The portfolio?</strong> Still under investigation.<br/>
-      But the evidence is piling up — see below. 🕵️
+    <p class="hero-sub in d3">
+      I take products from a <strong>rough business ask</strong> to a <strong>shipped app</strong> —
+      UI, backend, payments and store release, end to end.
+      3.5 years in software, four apps live on the Play Store, and my own product studio,
+      <strong>Untitled Innovations</strong>, where I turn “can we try this?” into something people use.
     </p>
-    <div class="scroll-hint">Scroll to investigate</div>
+    <div class="hero-actions in d4">
+      <a class="btn solid" href="#studio">Open the case files <span aria-hidden="true">→</span></a>
+      <a class="btn" href="mailto:karthickmv2912@gmail.com">Email me <span aria-hidden="true">↗</span></a>
+    </div>
+
+    <div class="stats in d5" role="list">
+      <div class="stat" role="listitem"><b>3.5 yrs</b><span>Shipping software</span></div>
+      <div class="stat" role="listitem"><b>10k+</b><span>Orders through PhonePe on OneReach</span></div>
+      <div class="stat" role="listitem"><b>20+</b><span>POCs at Aditya Birla Capital</span></div>
+      <div class="stat" role="listitem"><b>2,000+</b><span>Field users on apps I maintained</span></div>
+    </div>
   </section>
 
-  <!-- Under Construction -->
-  <section class="construction">
-    <div class="case-file reveal">
-      <h2 class="case-title">Portfolio is<br/>getting cooked.</h2>
-      <p class="case-body">
-        The full portfolio is currently <em>under active construction</em>.<br/>
-        Evidence of my work is scattered below — feel free to investigate.<br/>
-        Return to this page later for the full picture.
-      </p>
-      <div class="status-badge">
-        <span class="status-dot"></span>
-        In progress — ETA: Soon™
+  <!-- About -->
+  <section id="about" class="about-wrap" aria-labelledby="about-title">
+    <p class="section-label reveal">Dossier</p>
+    <h2 class="section-title reveal" id="about-title">A product engineer who <em>finishes the case.</em></h2>
+
+    <div class="about">
+      <div class="case-file reveal" data-label="CASE FILE #001 — SUBJECT">
+        <p>
+          I’m a <em>product-minded full-stack engineer</em>. I started out customising IBM Maximo and writing
+          Java middleware, became the solo developer behind three production Flutter apps, and now own product
+          and engineering work on a trading app at <em>Aditya Birla Capital</em>. On the side I founded
+          <em>Untitled Innovations</em>, a one-person studio that has shipped a VPN, a fitness app, a deals app
+          and a wedding-invite SaaS.
+        </p>
+        <p>
+          What I’m good at is the stretch between people and code: sitting with founders, compliance or the CTO,
+          working out what they actually need, and putting a working build in front of them fast.
+          Lately I’m building <em>AI-native products</em> — LLM orchestration, structured evals and agentic
+          workflows with Claude Code and MCP.
+        </p>
+        <div class="status-badge"><span class="status-dot"></span>Open to Product / Full-Stack / Flutter roles</div>
+      </div>
+
+      <ul class="dossier reveal" aria-label="Quick facts">
+        <li><span class="k">Now</span><span class="v">Deputy Manager — Product &amp; Full Stack Engineer<small>Aditya Birla Capital · since Feb 2026</small></span></li>
+        <li><span class="k">Founder</span><span class="v">Untitled Innovations<small>Indie product studio · since Dec 2025</small></span></li>
+        <li><span class="k">Base</span><span class="v">Chennai, India</span></li>
+        <li><span class="k">Strongest in</span><span class="v">Flutter · Supabase · Node · Spring Boot<small>plus payments, store releases &amp; Play policy</small></span></li>
+        <li><span class="k">Exploring</span><span class="v">LLM orchestration, evals, MCP servers<small>local models with LM Studio / Ollama</small></span></li>
+        <li><span class="k">Education</span><span class="v">B.Tech, Electronics &amp; Communication<small>Bharath University · 2018 – 2022</small></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" aria-labelledby="exp-title">
+    <p class="section-label reveal">The Record</p>
+    <h2 class="section-title reveal" id="exp-title">Four chapters, <em>one pattern:</em> own it end to end.</h2>
+
+    <div class="timeline">
+
+      <article class="role reveal">
+        <div class="role-meta">
+          <p class="when">Dec 2025 — Present</p>
+          <h3>Untitled Innovations</h3>
+          <p>Founder &amp; Solo Product Engineer</p>
+          <span class="now"><span class="status-dot"></span>Founder · Current</span>
+        </div>
+        <ul>
+          <li>Founded an indie product studio and run it end to end: idea, design, build, backend, billing, store review and support.</li>
+          <li>Shipped <b>3 apps to Google Play</b> — Zero Layer VPN, Kinetiq and Wish Genie — plus the <b>aregettingmarried.in</b> SaaS on the web.</li>
+          <li>Own monetisation across <b>Play Billing, RevenueCat, Razorpay and AdMob</b>, and passed Play review for the restricted VPN category.</li>
+          <li>Run infrastructure on <b>GCP, Supabase, Firebase and Cloudflare Workers</b>; the studio site also hosts free tools like Invoice Forge and Magic QR.</li>
+        </ul>
+      </article>
+
+      <article class="role reveal">
+        <div class="role-meta">
+          <p class="when">Feb 2026 — Present</p>
+          <h3>Aditya Birla Capital</h3>
+          <p>Deputy Manager — Product &amp; Full Stack Engineer</p>
+          <span class="now"><span class="status-dot"></span>Current</span>
+        </div>
+        <ul>
+          <li>Own the product roadmap and delivery for the <b>Elevate trading app</b>, moving Mutual Funds and IPO flows from in-app webviews to native screens.</li>
+          <li>Built <b>20+ POCs</b> across compliance, dev tooling and AI; cut requirement sign-off from <b>2 days to 6 hours</b>.</li>
+          <li>Pitched AI adoption to the CTO and CEO, with a <b>Gemini + Siri Shortcuts</b> POC for voice Q&amp;A over a portfolio.</li>
+          <li>Built the MVP of <b>BP Portal</b>, a high-traffic partner app — the vendor adopted my UI design for production.</li>
+          <li>Built a <b>Redis caching</b> POC after slowness complaints on Elevate; demoed it and it is now going live.</li>
+          <li>Led <b>Git adoption</b> for a team with ~20 years of no version control: on-prem GitLab and CI/CD for 4 developers.</li>
+          <li>Automated compliance log ingestion of <b>15–30 GB/day</b> vendor dumps through a staging server — error-free for over a month.</li>
+        </ul>
+      </article>
+
+      <article class="role reveal">
+        <div class="role-meta">
+          <p class="when">Jul 2025 — Feb 2026</p>
+          <h3>Mexora Tech Solutions</h3>
+          <p>Software Development Engineer — Flutter</p>
+        </div>
+        <ul>
+          <li>Sole developer of <b>3 production Flutter apps</b>, owning architecture, backend and Play Store releases end to end.</li>
+          <li>Integrated Kotlin modules, WooCommerce REST APIs and the <b>PhonePe payment gateway</b> across apps serving <b>10k+ users</b>.</li>
+          <li>Worked directly with the founders on product planning, shipping <b>3 releases in 7 months</b>.</li>
+        </ul>
+      </article>
+
+      <article class="role reveal">
+        <div class="role-meta">
+          <p class="when">Aug 2023 — Jul 2025</p>
+          <h3>Thiran Technologies</h3>
+          <p>Software Engineer — Maximo / Java &amp; Flutter</p>
+        </div>
+        <ul>
+          <li>Built <b>Java Spring Boot</b> middleware and REST APIs for IBM Maximo clients (incl. Miral Experiences, Abu Dhabi), speeding data retrieval by <b>35%</b>.</li>
+          <li>Automated client workflows with Maximo scripting and integrations, cutting manual processing by <b>40%</b>.</li>
+          <li>Migrated a legacy <b>Flutter 1.12</b> field app to current Flutter for <b>2,000+ field users</b>, and built an in-app update system over Java APIs — no Play Store or MDM needed.</li>
+          <li>Served as <b>Interim Project Manager</b> for 3+ months, owning delivery timelines and client communication.</li>
+          <li>Ran an internal AI seminar on OpenAI’s API with a live <b>ChatWithPDF</b> prototype.</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Studio: Untitled Innovations -->
+  <section id="studio" class="studio" aria-labelledby="studio-title">
+    <p class="section-label reveal">The Studio</p>
+
+    <div class="studio-head">
+      <div class="reveal">
+        <p class="studio-role">Founder &amp; Solo Product Engineer · Dec 2025 — Present</p>
+        <h2 class="studio-name" id="studio-title">Untitled<span>Innovations.</span></h2>
+        <p class="studio-motto">“We build the future, untitled.”</p>
+        <p class="studio-copy">
+          My own product studio. Every app below was an idea I picked up, designed, built, priced and shipped myself —
+          from the Figma frame to the server, the paywall and the Play Store review.
+        </p>
+        <div class="links"><a class="link" href="https://untitledinnovations.com" target="_blank" rel="noopener">untitledinnovations.com</a></div>
+      </div>
+      <div class="studio-side reveal">
+        <div class="stamp" aria-hidden="true">Founder</div>
+        <div class="studio-stats" role="list">
+          <div role="listitem"><b>3</b><span>Apps on Google Play</span></div>
+          <div role="listitem"><b>1</b><span>Live web SaaS</span></div>
+          <div role="listitem"><b>2</b><span>Free web tools</span></div>
+          <div role="listitem"><b>4</b><span>Ways to get paid — Play Billing, RevenueCat, Razorpay, AdMob</span></div>
+        </div>
       </div>
     </div>
-  </section>
 
-  <!-- Projects -->
-  <section class="projects">
-    <p class="section-label reveal">Exhibits</p>
-    <div class="project-grid">
+    <div class="grid">
 
-      <a class="project-card reveal" href="https://iam-sherlock.github.io/prompt-city/" target="_blank" rel="noopener">
-        <p class="project-number">EXHIBIT 01</p>
-        <h3 class="project-name">Prompt City</h3>
-        <p class="project-desc">A React + TypeScript web app. The case is open — click to investigate.</p>
-        <span class="project-link">Visit project</span>
-      </a>
+      <article class="card wide reveal">
+        <div class="card-top"><span class="num">UI-01 · FLAGSHIP</span><span class="kind live">Live on Play Store</span></div>
+        <h3>Zero Layer VPN</h3>
+        <p class="lede">A fast, private VPN — app, servers, billing and policy review, all mine.</p>
+        <div class="wide-body">
+          <ul>
+            <li>Provisioned <b>WireGuard servers on GCP</b> across the EU, Singapore and the UK, with scripted peer pools.</li>
+            <li>Fallback chain across stable Firestore-managed servers and VPN Gate, <b>ranked by on-device connect history</b>.</li>
+          </ul>
+          <ul>
+            <li>In-app subscriptions with <b>Google Play Billing</b> and a paywall; Firebase Auth with Google sign-in.</li>
+            <li>Implemented the <b>Play Integrity API</b> and passed Play review for the restricted VPN category.</li>
+          </ul>
+        </div>
+        <div class="stack"><span>Flutter</span><span>WireGuard</span><span>GCP</span><span>Firebase</span><span>Firestore</span><span>Play Billing</span><span>AdMob</span></div>
+        <div class="links"><a class="link" href="https://play.google.com/store/apps/details?id=com.untitledinnovations.zerolayer_vpn" target="_blank" rel="noopener">Google Play</a></div>
+      </article>
 
-      <a class="project-card reveal" href="https://iam-sherlock.github.io/ilovetyping/" target="_blank" rel="noopener">
-        <p class="project-number">EXHIBIT 02</p>
-        <h3 class="project-name">I Love Typing</h3>
-        <p class="project-desc">A typing project forged with passion. Every keystroke tells a story.</p>
-        <span class="project-link">Visit project</span>
-      </a>
+      <article class="card reveal">
+        <div class="card-top"><span class="num">UI-02</span><span class="kind live">Live on Play Store</span></div>
+        <h3>Kinetiq</h3>
+        <p class="lede">“Your routine. Your rules. We keep the score.” A fitness &amp; routine app.</p>
+        <ul>
+          <li>Offline-first with Drift, synced to a <b>Supabase</b> backend; Google sign-in.</li>
+          <li><b>RevenueCat</b> subscriptions, entitlements and paywall; home-screen widgets, voice cues and reminders.</li>
+        </ul>
+        <div class="stack"><span>Flutter</span><span>Riverpod</span><span>Supabase</span><span>Drift</span><span>RevenueCat</span></div>
+        <div class="links"><a class="link" href="https://play.google.com/store/apps/details?id=com.untitledinnovations.kinetiq" target="_blank" rel="noopener">Google Play</a></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top"><span class="num">UI-03</span><span class="kind live">Live</span></div>
+        <h3>are getting married.</h3>
+        <p class="lede">Wedding invitations at your own named domain — like <i>rahulpriya</i>.aregettingmarried.in.</p>
+        <ul>
+          <li>Twenty hand-designed templates with RSVP, routes, music and UPI blessings.</li>
+          <li><b>Razorpay</b> checkout with webhook activation; QR, PDF and image export rendered with Satori + resvg.</li>
+        </ul>
+        <div class="stack"><span>React</span><span>TypeScript</span><span>Supabase</span><span>Razorpay</span><span>Satori</span></div>
+        <div class="links"><a class="link" href="https://aregettingmarried.in" target="_blank" rel="noopener">Visit site</a></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top"><span class="num">UI-04</span><span class="kind live">Live on Play Store</span></div>
+        <h3>Wish Genie</h3>
+        <p class="lede">Wish it, Genie finds the deal. Save anything from any store and catch price drops.</p>
+        <ul>
+          <li>Serverless backend on <b>Cloudflare Workers + D1</b> with a paginated Offer Zone API.</li>
+          <li>A <b>Telegram deal bot</b> feeds offers in; shareable wishes and boards, affiliate hand-off.</li>
+        </ul>
+        <div class="stack"><span>Flutter</span><span>Bloc</span><span>get_it</span><span>Cloudflare Workers</span><span>D1</span></div>
+        <div class="links">
+          <a class="link" href="https://play.google.com/store/apps/details?id=com.untitledinnovations.wish_genie" target="_blank" rel="noopener">Google Play</a>
+          <a class="link" href="https://untitledinnovations.com/wish-genie/" target="_blank" rel="noopener">Product page</a>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top"><span class="num">UI-05</span><span class="kind">Game</span></div>
+        <h3>One Bullet Arena</h3>
+        <p class="lede">A real-time local multiplayer game — one bullet, one shot, make it count.</p>
+        <ul>
+          <li>Built in <b>React Native</b> with JS libraries for game logic and rendering.</li>
+          <li>Profiled rendering and battery drain to keep play smooth on <b>mid-range Android</b>.</li>
+        </ul>
+        <div class="stack"><span>React Native</span><span>JavaScript</span><span>Performance</span></div>
+        <div class="links"><a class="link" href="https://untitledinnovations.com/one-bullet-arena/" target="_blank" rel="noopener">Product page</a></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top"><span class="num">UI-06</span><span class="kind">In progress</span></div>
+        <h3>Untitled CV</h3>
+        <p class="lede">A free resume reviewer for college students, checked against a real job description.</p>
+        <ul>
+          <li>On-device <b>30-point ATS linter</b> that reads the PDF without uploading it.</li>
+          <li><b>AI job-match score</b> with a clear breakdown of what to fix.</li>
+        </ul>
+        <div class="stack"><span>Flutter</span><span>LLM</span><span>Cloudflare Workers</span><span>Hive</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top"><span class="num">UI-07</span><span class="kind">In progress</span></div>
+        <h3>Piece of Memory</h3>
+        <p class="lede">A mindful, nostalgia-driven way to declutter your photo gallery.</p>
+        <ul>
+          <li>Turns gallery clean-up into a gentle walk through old memories instead of a chore.</li>
+          <li>V1 MVP in development.</li>
+        </ul>
+        <div class="stack"><span>Flutter</span><span>On-device media</span></div>
+      </article>
+
+      <article class="card wide reveal">
+        <div class="card-top"><span class="num">UI-08</span><span class="kind live">Free tools</span></div>
+        <h3>Invoice Forge &amp; Magic QR</h3>
+        <p class="lede">Free browser tools on the studio site — no sign-up, nothing to install.</p>
+        <ul>
+          <li><b>Invoice Forge</b> — build a clean invoice and export it as a PDF.</li>
+          <li><b>Magic QR</b> — generate styled QR codes in seconds.</li>
+        </ul>
+        <div class="stack"><span>JavaScript</span><span>Tailwind</span><span>PDF export</span></div>
+        <div class="links">
+          <a class="link" href="https://untitledinnovations.com/tools/invoice/" target="_blank" rel="noopener">Invoice Forge</a>
+          <a class="link" href="https://untitledinnovations.com/tools/magicqr/" target="_blank" rel="noopener">Magic QR</a>
+        </div>
+      </article>
 
     </div>
   </section>
 
-  <!-- Footer -->
+  <!-- Company work -->
+  <section id="work" aria-labelledby="work-title">
+    <p class="section-label reveal">Exhibits</p>
+    <h2 class="section-title reveal" id="work-title">Built for the teams <em>I’ve worked with.</em></h2>
+
+    <div class="grid">
+
+      <article class="card reveal">
+        <div class="card-top"><span class="num">EXHIBIT 01 · MEXORA</span><span class="kind live">Live on Play Store</span></div>
+        <h3>OneReach</h3>
+        <p class="lede">A full e-commerce app — catalog, cart, checkout, order tracking and profiles.</p>
+        <ul>
+          <li><b>PhonePe</b> gateway for live payments — <b>10,000+ orders</b> since launch.</li>
+          <li>WooCommerce REST backend; Clean Architecture with Riverpod so features shipped without rewrites.</li>
+        </ul>
+        <div class="stack"><span>Flutter</span><span>Riverpod</span><span>WooCommerce API</span><span>PhonePe</span></div>
+        <div class="links"><a class="link" href="https://play.google.com/store/apps/details?id=com.mexora.onereach" target="_blank" rel="noopener">Google Play</a></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top"><span class="num">EXHIBIT 02 · MEXORA</span><span class="kind">Client app</span></div>
+        <h3>ReCliq</h3>
+        <p class="lede">A device buy/sell app with model-wise pricing and guided device evaluation.</p>
+        <ul>
+          <li>Solo-built <b>Supabase (PostgreSQL)</b> backend: schema, Edge Functions, role-based access.</li>
+          <li><b>Google Maps</b> location to auto-detect serviceable pickup regions at onboarding.</li>
+        </ul>
+        <div class="stack"><span>Flutter</span><span>Riverpod</span><span>Supabase</span><span>Google Maps</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top"><span class="num">EXHIBIT 03 · ADITYA BIRLA CAPITAL</span><span class="kind">Internal MVP</span></div>
+        <h3>BP Portal</h3>
+        <p class="lede">A working MVP of one of the company’s most-used business partner apps.</p>
+        <ul>
+          <li>Built to show an in-house alternative to the vendor build.</li>
+          <li>Designed the full UI — <b>the vendor adopted it directly</b> for production.</li>
+        </ul>
+        <div class="stack"><span>Flutter</span><span>Figma</span><span>Product design</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top"><span class="num">EXHIBIT 04 · THIRAN</span><span class="kind">Enterprise</span></div>
+        <h3>Team 2.0 &amp; 3.0</h3>
+        <p class="lede">Field work &amp; inventory apps on IBM Maximo for 2,000+ field users.</p>
+        <ul>
+          <li>Migrated a legacy <b>Flutter 1.12</b> app to current Flutter, adding filters, sorting and step-by-step forms.</li>
+          <li>In-app update system over <b>Java REST APIs</b> — no Play Store or MDM dependency.</li>
+        </ul>
+        <div class="stack"><span>Flutter</span><span>Java REST</span><span>MSSQL</span><span>IBM Maximo</span></div>
+      </article>
+
+    </div>
+
+    <!-- Lab -->
+    <div class="lab-head">
+      <p class="section-label reveal">The Lab</p>
+      <h3 class="section-title reveal" style="font-size:clamp(1.6rem,3.2vw,2.3rem);margin-bottom:2rem">Smaller experiments &amp; open source.</h3>
+    </div>
+    <ul class="lab">
+      <li class="reveal"><a href="https://github.com/Namma-Flutter/namma_wallet" target="_blank" rel="noopener"><span class="n">L-01</span><span class="t">Namma Wallet</span><span class="d">Contributor to a community open-source Flutter wallet for Indian travel tickets and passes.</span><span class="go">GitHub ↗</span></a></li>
+      <li class="reveal"><a href="https://iam-sherlock.github.io/prompt-city/" target="_blank" rel="noopener"><span class="n">L-02</span><span class="t">Prompt City</span><span class="d">One stop for UI prompts, previewed live inside browser and iPhone frames. React + TypeScript.</span><span class="go">Live ↗</span></a></li>
+      <li class="reveal"><a href="https://iam-sherlock.github.io/ilovetyping/" target="_blank" rel="noopener"><span class="n">L-03</span><span class="t">I Love Typing</span><span class="d">Minimal typing trainer with a typewriter keyboard, difficulty levels and a finger-guide tutorial.</span><span class="go">Live ↗</span></a></li>
+      <li class="reveal"><a href="https://github.com/Iam-Sherlock/real_time_watchlist" target="_blank" rel="noopener"><span class="n">L-04</span><span class="t">Real-time Watchlist</span><span class="d">Live stock watchlist streaming from Supabase Postgres, with a cron ticking prices every 5 seconds.</span><span class="go">GitHub ↗</span></a></li>
+      <li class="reveal"><a href="https://github.com/Iam-Sherlock/flutter_deeplinks_test" target="_blank" rel="noopener"><span class="n">L-05</span><span class="t">Flutter Deep Links</span><span class="d">Two-app sample showing app-to-app deep linking, URI parsing and routing.</span><span class="go">GitHub ↗</span></a></li>
+      <li class="reveal"><a href="https://github.com/Iam-Sherlock/secret_sdk_aar" target="_blank" rel="noopener"><span class="n">L-06</span><span class="t">Secret SDK (AAR)</span><span class="d">A Flutter plugin wrapping a native Android AAR over platform channels.</span><span class="go">GitHub ↗</span></a></li>
+      <li class="reveal"><div class="row"><span class="n">L-07</span><span class="t">Doomsday Watch</span><span class="d">Cloudflare Worker that polls three ticketing sites every 2 minutes and pings Telegram when shows open.</span><span class="go">Workers</span></div></li>
+      <li class="reveal"><div class="row"><span class="n">L-08</span><span class="t">stotch</span><span class="d">“Stash on Notch” — a macOS file shelf that lives in the MacBook notch.</span><span class="go">Swift</span></div></li>
+    </ul>
+  </section>
+
+  <!-- Toolkit -->
+  <section id="toolkit" aria-labelledby="tool-title">
+    <p class="section-label reveal">Toolkit</p>
+    <h2 class="section-title reveal" id="tool-title">The tools I <em>reach for.</em></h2>
+    <div class="tools">
+      <div class="tool reveal"><h4>Mobile</h4><p>Flutter · Dart · Riverpod · Bloc · Clean Architecture · Drift / Hive · Kotlin modules · Platform channels</p></div>
+      <div class="tool reveal"><h4>Backend</h4><p>Node.js / Express · Java Spring Boot · REST APIs · Supabase (Postgres, Edge Functions) · Firebase · Redis</p></div>
+      <div class="tool reveal"><h4>Web</h4><p>React · TypeScript · Vite · Tailwind · shadcn/ui · Next.js</p></div>
+      <div class="tool reveal"><h4>Payments &amp; Stores</h4><p>Razorpay · PhonePe · Google Play Billing · RevenueCat · AdMob · Play Console &amp; policy review</p></div>
+      <div class="tool reveal"><h4>Cloud &amp; DevOps</h4><p>Cloudflare Workers / D1 · GCP · Hetzner · AWS · Docker · Git / GitLab / Bitbucket · CI/CD</p></div>
+      <div class="tool reveal"><h4>AI &amp; Enterprise</h4><p>Claude Code · MCP servers · Gemini · LM Studio / Ollama · Prompt engineering · IBM Maximo</p></div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <p class="section-label reveal">Contact</p>
+    <h2 class="reveal" id="contact-title">Got a case?<span>Let’s crack it.</span></h2>
+    <p class="reveal">I’m looking for product engineering, full-stack and Flutter roles where I can own a product end to end. The fastest way to reach me is email.</p>
+    <a class="mail reveal" href="mailto:karthickmv2912@gmail.com">karthickmv2912@gmail.com</a>
+    <div class="socials reveal">
+      <a class="link" href="https://www.linkedin.com/in/karthick-m-v" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="link" href="https://github.com/Iam-Sherlock" target="_blank" rel="noopener">GitHub</a>
+      <a class="link" href="https://karthickmv.hashnode.dev/" target="_blank" rel="noopener">Blog</a>
+    </div>
+  </section>
+
+  </main>
+
   <footer>
     <span class="footer-name">Iam-Sherlock</span>
-    <div class="footer-right">
-      <div class="social-links">
-        <a class="social-link" href="https://www.linkedin.com/in/karthick-m-v" target="_blank" rel="noopener" aria-label="LinkedIn profile">
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8h4v14h-4zM8.5 8h3.8v1.9h.1c.5-.9 1.7-1.9 3.5-1.9 3.8 0 4.5 2.5 4.5 5.8V22h-4v-6.2c0-1.5 0-3.4-2.1-3.4-2.1 0-2.5 1.7-2.5 3.3V22h-4z" transform="translate(2 1)"/>
-          </svg>
-        </a>
-        <a class="social-link" href="https://karthickmv.hashnode.dev/" target="_blank" rel="noopener" aria-label="Hashnode blog">
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M12 2L2 7v10l10 5 10-5V7L12 2zm1 15.2V14h-2v3.2L6.8 12 11 8.2V11h2V8.2L17.2 12 13 17.2z"/>
-          </svg>
-        </a>
-      </div>
-      <span class="footer-copy">© 2025 Karthick · The game is afoot.</span>
-    </div>
+    <span class="footer-copy">© <span id="yr">2026</span> Karthick Vijayakumar · The game is afoot.</span>
   </footer>
 
   <script>
-    // Custom cursor
-    const cursor = document.getElementById('cursor');
-    const ring = document.getElementById('cursorRing');
-    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.body.classList.remove('no-js');
+    document.getElementById('yr').textContent = new Date().getFullYear();
 
-    document.addEventListener('mousemove', e => {
-      mx = e.clientX; my = e.clientY;
-      cursor.style.left = mx - 5 + 'px';
-      cursor.style.top  = my - 5 + 'px';
-    });
+    // Nav background on scroll
+    const nav = document.getElementById('nav');
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
 
-    function animateRing() {
-      rx += (mx - rx - 18) * 0.12;
-      ry += (my - ry - 18) * 0.12;
-      ring.style.left = rx + 'px';
-      ring.style.top  = ry + 'px';
-      requestAnimationFrame(animateRing);
+    // Custom cursor — only for fine pointers, and not with reduced motion
+    const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (fine && !calm) {
+      document.body.classList.add('has-cursor');
+      const cursor = document.getElementById('cursor');
+      const ring = document.getElementById('cursorRing');
+      let mx = -100, my = -100, rx = -100, ry = -100;
+      document.addEventListener('mousemove', e => {
+        mx = e.clientX; my = e.clientY;
+        cursor.style.translate = (mx - 5) + 'px ' + (my - 5) + 'px';
+      });
+      (function loop() {
+        rx += (mx - rx - 18) * 0.12;
+        ry += (my - ry - 18) * 0.12;
+        ring.style.translate = rx + 'px ' + ry + 'px';
+        requestAnimationFrame(loop);
+      })();
+      document.querySelectorAll('a, button').forEach(el => {
+        el.addEventListener('mouseenter', () => cursor.style.transform = 'scale(2.5)');
+        el.addEventListener('mouseleave', () => cursor.style.transform = 'scale(1)');
+      });
     }
-    animateRing();
-
-    document.querySelectorAll('a').forEach(el => {
-      el.addEventListener('mouseenter', () => cursor.style.transform = 'scale(2.5)');
-      el.addEventListener('mouseleave', () => cursor.style.transform = 'scale(1)');
-    });
 
     // Scroll reveal
-    const reveals = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach((e, i) => {
+    const io = new IntersectionObserver(entries => {
+      let i = 0;
+      entries.forEach(e => {
         if (e.isIntersecting) {
-          setTimeout(() => e.target.classList.add('visible'), i * 120);
-          observer.unobserve(e.target);
+          const el = e.target;
+          setTimeout(() => el.classList.add('visible'), (i++) * 90);
+          io.unobserve(el);
         }
       });
-    }, { threshold: 0.15 });
-
-    reveals.forEach(el => observer.observe(el));
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   </script>
 </body>
 </html>
